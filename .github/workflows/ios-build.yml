@@ -23,11 +23,25 @@ jobs:
           cd apps/mini-map-iphone
           xcodegen generate
 
-      - name: Build iPhone app
+      - name: Build for iPhone
         run: |
           cd apps/mini-map-iphone
-          xcodebuild -project MiniMap.xcodeproj \
+          xcodebuild \
+            -project MiniMap.xcodeproj \
             -scheme MiniMap \
-            -sdk iphonesimulator \
+            -sdk iphoneos \
             -configuration Debug \
+            -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R apps/mini-map-iphone/build/Build/Products/Debug-iphoneos/MiniMap.app Payload/
+          zip -r MiniMap.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: MiniMap-IPA
+          path: MiniMap.ipa
