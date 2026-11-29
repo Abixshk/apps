@@ -15,10 +15,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check Swift
-        run: swift --version
+      - name: Install XcodeGen
+        run: brew install xcodegen
 
-      - name: Build iPhone library
+      - name: Generate Xcode project
         run: |
           cd apps/mini-map-iphone
-          swift build
+          xcodegen generate
+
+      - name: Build iPhone app
+        run: |
+          cd apps/mini-map-iphone
+          xcodebuild -project MiniMap.xcodeproj \
+            -scheme MiniMap \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO

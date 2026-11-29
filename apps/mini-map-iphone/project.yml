@@ -1,0 +1,19 @@
+name: MiniMap
+options:
+  bundleIdPrefix: com.minimap
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  MiniMap:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.minimap.iphone
+        SWIFT_VERSION: "5.9"
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "Connect to your CMF Watch Pro 2."
+        GENERATE_INFOPLIST_FILE: YES
