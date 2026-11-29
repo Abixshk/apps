@@ -1,0 +1,24 @@
+name: iOS Build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'apps/mini-map-iphone/**'
+      - '.github/workflows/ios-build.yml'
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Swift
+        run: swift --version
+
+      - name: Build iPhone library
+        run: |
+          cd apps/mini-map-iphone
+          swift build
